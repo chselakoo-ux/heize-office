@@ -270,6 +270,7 @@
   }
   .ev.soon::before{border-color:#59C08F;box-shadow:0 0 0 3px #EDF9F3}
   .ev.warm::before{border-color:#F0A868}
+  .ev.free::before{border-color:#C6CFD8;box-shadow:0 0 0 3px #F7F9FB}
   .ev-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
   .date{
     font-size:11px;font-weight:850;color:#fff;
@@ -278,6 +279,7 @@
   }
   .ev.soon .date{background:#3FAF80}
   .ev.warm .date{background:#E39450}
+  .ev.free .date{background:#93A1AF}
   .time{font-size:11px;font-weight:800;color:var(--muted)}
   .ev-title{font-size:13px;font-weight:800;margin-top:5px;letter-spacing:-.02em;word-break:keep-all}
   .ev-note{font-size:11.2px;color:var(--muted);font-weight:600;margin-top:2px;word-break:keep-all}
@@ -330,6 +332,7 @@
   .tag.sch{background:#EAF6FF;color:#3B8FBF}
   .tag.trip{background:#EFF8F1;color:#4C9A6A}
   .tag.shop{background:#FBF0F8;color:#B2699B}
+  .tag.chk{background:#EEF2FB;color:#5A6FB0}
   .tag.mus{background:#F3F0FC;color:#7F6BC0}
   .hint{font-size:10.5px;color:#AEB7C1;font-weight:600;text-align:center;margin-top:9px}
 
@@ -389,6 +392,12 @@
     font-size:10.3px;font-weight:850;color:#B4544B;background:#FDEDEB;
     border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em;
   }
+  .wx .dust.good{color:#3E8C67;background:#EDF9F2}
+  .wx .note{
+    flex-basis:100%;font-size:10.8px;font-weight:750;color:#5B7C93;
+    display:flex;align-items:center;gap:4px;margin-top:1px;
+  }
+  .wx .note b{font-weight:900;color:#2E7FA3}
   .wx-src{
     text-align:right;margin:-4px 6px 12px;
     font-size:9.5px;font-weight:600;color:#B9C2CB;
@@ -429,13 +438,14 @@
         <div class="brand-sub">HEIZE OFFICE · 하루 정리함</div>
       </div>
     </div>
-    <div class="today" id="todayChip">12/01 화</div>
+    <div class="today" id="todayChip">12/02 수</div>
   </header>
 
   <div class="wx">
-    <div class="wt">동탄·아산 <b>3~12℃</b><small>맑음</small></div>
+    <div class="wt">동탄 <b>1~15℃</b> · 아산 <b>2~17℃</b></div>
     <div class="sp"></div>
-    <div class="dust">초미세먼지 나쁨 · 마스크</div>
+    <div class="dust good">미세먼지 좋음~보통</div>
+    <div class="note">12/02 (수) · 낮엔 포근, <b>밤 9시 이후 비</b> — 우산 챙기기</div>
   </div>
   <div class="wx-src">
     <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a> ·
@@ -458,14 +468,14 @@
         </span>
         <span class="speech-name">헤이즈</span>
       </div>
-      <p>간밤 미국 반도체가 훈풍이었어요. 필라델피아 반도체 <b>+2.74%</b>, 마이크론 <b>+6.73%</b>, SK하이닉스 ADR <b>+6.66%</b>.<br>08:30 장전 브리핑으로 이어서 볼게요. 오늘 초미세먼지 나쁨이니 <b>마스크</b> 챙기세요.</p>
+      <p>간밤 미국 반도체가 뜨거웠어요. SOX <b>+4.71%</b>, 마이크론 <b>+5.96%</b>, 하이닉스 ADR <b>+5.12%</b>.<br>그 힘으로 장중 코스피 <b>+1.99%</b>, 외국인 <b>1조555억 순매수</b>예요. 밤 9시 이후 <b>비</b> 예보, 우산 챙기세요.</p>
     </div>
   </section>
 
   <div class="badges">
     <div class="badge accent">
       <div class="k">다가오는 일정</div>
-      <div class="v">4<span style="font-size:11px;font-weight:800;margin-left:1px">건</span></div>
+      <div class="v">5<span style="font-size:11px;font-weight:800;margin-left:1px">건</span></div>
       <div class="s">가장 가까운 12/06</div>
     </div>
     <div class="badge">
@@ -474,9 +484,9 @@
       <div class="s">체크해서 지워가요</div>
     </div>
     <div class="badge up">
-      <div class="k">코스피 (11/30)</div>
-      <div class="v">+6.21%</div>
-      <div class="s">5,221.17 마감</div>
+      <div class="k">코스피 (12/02 장중)</div>
+      <div class="v">+1.99%</div>
+      <div class="s">5,389.70 진행 중</div>
     </div>
   </div>
 
@@ -492,90 +502,107 @@
     <section class="card" data-cat="market" id="sec-market">
       <div class="card-head">
         <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l5.2-5.2 3.6 3.2 6.6-7.2"/><path d="M15 7h4.4v4.4"/><path d="M4 20h16"/></svg></span>증시 정리</div>
-        <span class="chip">11/30 마감</span>
+        <span class="chip">12/02 장중</span>
       </div>
 
       <div class="mkt-top">
         <div class="mkt-main">
-          <div class="label">코스피 · 11/30 마감</div>
-          <div class="num">5,221.17</div>
-          <span class="pct up">▲ 6.21%</span>
+          <div class="label">코스피 · 12/02 장중 (11:21)</div>
+          <div class="num">5,389.70</div>
+          <span class="pct up">▲ 1.99%</span>
         </div>
         <div style="text-align:right;padding-bottom:2px">
-          <div class="label" style="font-size:10.5px;font-weight:750;color:var(--muted)">장 마감</div>
-          <div style="font-size:11.5px;font-weight:800;color:#4B5765;margin-top:2px">15:30 종료</div>
+          <div class="label" style="font-size:10.5px;font-weight:750;color:var(--muted)">장중 고가</div>
+          <div style="font-size:13px;font-weight:850;color:#4B5765;margin-top:2px;font-variant-numeric:tabular-nums">5,461.10</div>
+          <div style="font-size:10px;font-weight:700;color:#AEB9C4;margin-top:1px">15:30 마감</div>
         </div>
       </div>
 
       <div class="mkt-mini">
         <div class="mini">
-          <div class="k">코스닥 <span class="d up">+3.89%</span></div>
-          <div class="row"><span class="v">736.55</span></div>
+          <div class="k">코스닥 <span class="d up">+1.41%</span></div>
+          <div class="row"><span class="v">742.04</span></div>
         </div>
         <div class="mini">
-          <div class="k">원/달러 <span class="d down">-13.1원</span></div>
-          <div class="row"><span class="v">1,324.8</span></div>
+          <div class="k">원/달러</div>
+          <div class="row"><span class="v">1,325.5</span></div>
         </div>
       </div>
 
-      <div class="sub-label">간밤 뉴욕증시 (11/30 마감)</div>
+      <div class="sub-label">수급 · 코스피 장중</div>
+      <div class="mkt-mini" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="mini">
+          <div class="k">외국인</div>
+          <div class="row"><span class="v" style="font-size:12.5px;color:var(--up)">+1조 555억</span></div>
+        </div>
+        <div class="mini">
+          <div class="k">개인</div>
+          <div class="row"><span class="v" style="font-size:12.5px;color:var(--down)">-5,374억</span></div>
+        </div>
+        <div class="mini">
+          <div class="k">기관</div>
+          <div class="row"><span class="v" style="font-size:12.5px;color:var(--down)">-8,322억</span></div>
+        </div>
+      </div>
+
+      <div class="sub-label">간밤 뉴욕증시 (12/01 마감)</div>
       <div class="mkt-mini">
         <div class="mini">
-          <div class="k">다우 <span class="d up">+0.04%</span></div>
-          <div class="row"><span class="v">50,795.46</span></div>
+          <div class="k">다우 <span class="d up">+0.22%</span></div>
+          <div class="row"><span class="v">50,935.33</span></div>
         </div>
         <div class="mini">
-          <div class="k">S&amp;P500 <span class="d up">+0.63%</span></div>
-          <div class="row"><span class="v">7,343.76</span></div>
+          <div class="k">S&amp;P500 <span class="d up">+0.81%</span></div>
+          <div class="row"><span class="v">7,404.20</span></div>
         </div>
         <div class="mini">
-          <div class="k">나스닥 <span class="d up">+1.32%</span></div>
-          <div class="row"><span class="v">24,447.96</span></div>
+          <div class="k">나스닥 <span class="d up">+1.31%</span></div>
+          <div class="row"><span class="v">24,800.05</span></div>
         </div>
         <div class="mini">
-          <div class="k">필라델피아 반도체 <span class="d up">+2.74%</span></div>
-          <div class="row"><span class="v">9,438.71</span></div>
+          <div class="k">필라델피아 반도체 <span class="d up">+4.71%</span></div>
+          <div class="row"><span class="v">9,883.19</span></div>
         </div>
       </div>
 
       <div class="stocks">
         <div class="stock">
-          <div class="nm">삼성전자<small>내 보유 종목 · 11/30 마감</small></div>
-          <div class="px">191,700원</div>
-          <div class="chg up">+7.04%</div>
+          <div class="nm">삼성전자<small>내 보유 종목 · 장중 202,500원 터치</small></div>
+          <div class="px">198,100원</div>
+          <div class="chg up">+2.54%</div>
         </div>
         <div class="stock">
-          <div class="nm">SK하이닉스<small>내 보유 종목 · 11/30 마감</small></div>
-          <div class="px">1,237,000원</div>
-          <div class="chg up">+11.44%</div>
+          <div class="nm">SK하이닉스<small>내 보유 종목 · 장중 1,332,000원 터치</small></div>
+          <div class="px">1,303,000원</div>
+          <div class="chg up">+3.41%</div>
         </div>
       </div>
 
-      <div class="sub-label" style="margin-top:12px">미국 반도체 (11/30 마감)</div>
+      <div class="sub-label" style="margin-top:12px">미국 반도체 (12/01 마감)</div>
       <div class="stocks" style="border-top:0;padding-top:0">
         <div class="stock">
           <div class="nm">엔비디아<small>NVDA</small></div>
-          <div class="px">$152.55</div>
-          <div class="chg up">+1.37%</div>
+          <div class="px">$156.67</div>
+          <div class="chg up">+2.70%</div>
         </div>
         <div class="stock">
           <div class="nm">마이크론<small>MU</small></div>
-          <div class="px">$690.46</div>
-          <div class="chg up">+6.73%</div>
+          <div class="px">$731.58</div>
+          <div class="chg up">+5.96%</div>
         </div>
         <div class="stock">
           <div class="nm">SK하이닉스 ADR<small>SKHY</small></div>
-          <div class="px">$127.46</div>
-          <div class="chg up">+6.66%</div>
+          <div class="px">$133.98</div>
+          <div class="chg up">+5.12%</div>
         </div>
       </div>
 
       <div class="summary">
         <div class="h">오늘 장에서 볼 것</div>
         <ul>
-          <li>08:30 <b>장전 브리핑</b>에서 국내 프리마켓 확인</li>
-          <li>간밤 반도체 훈풍 → <b>삼성전자·하이닉스</b> 갭업 여부</li>
-          <li>외국인 순매수세가 <b>이어지는지</b></li>
+          <li>외국인 <b>4거래일 연속 순매수</b> — 오늘 +1조 555억</li>
+          <li>개인·기관 <b>차익 매물</b>로 5,400선 위 숨고르기</li>
+          <li>15:50 <b>장후 브리핑</b>에서 최종 수급 확인</li>
         </ul>
       </div>
     </section>
@@ -588,11 +615,21 @@
       </div>
 
       <div class="timeline">
+        <div class="ev free">
+          <div class="ev-top">
+            <span class="date">12/02 수</span>
+            <span class="time">오늘</span>
+            <span class="dday">D-DAY</span>
+          </div>
+          <div class="ev-title">캘린더 일정 없음</div>
+          <div class="ev-note">낮엔 포근, 밤 9시 이후 비 · 퇴근길 우산만 챙기세요</div>
+        </div>
+
         <div class="ev soon">
           <div class="ev-top">
             <span class="date">12/06 일</span>
             <span class="time">08:30</span>
-            <span class="dday">D-5</span>
+            <span class="dday">D-4</span>
           </div>
           <div class="ev-title">아스피린 복용 중단 알림</div>
           <div class="ev-note">어머님 치과 시술 3일 전 · 12/06부터 중단</div>
@@ -602,30 +639,40 @@
           <div class="ev-top">
             <span class="date">12/08 화</span>
             <span class="time">종일</span>
-            <span class="dday">D-7</span>
+            <span class="dday">D-6</span>
           </div>
           <div class="ev-title">여권 갱신 수령</div>
-          <div class="ev-note">12/8 이후 수령 가능</div>
+          <div class="ev-note">12/8 이후 수령 가능 · 장소·시간 미정</div>
         </div>
 
         <div class="ev warm">
           <div class="ev-top">
             <span class="date">12/09 수</span>
             <span class="time">18:00</span>
-            <span class="dday">D-8</span>
+            <span class="dday">D-7</span>
           </div>
           <div class="ev-title">어머님 치과 예약</div>
-          <div class="ev-note">장소는 아직 비어 있어요</div>
+          <div class="ev-note">12/6부터 아스피린 중단 필요 · 장소는 아직 비어 있어요</div>
         </div>
 
         <div class="ev">
           <div class="ev-top">
             <span class="date">12/12 토</span>
             <span class="time">09:30</span>
-            <span class="dday">D-11</span>
+            <span class="dday">D-10</span>
           </div>
           <div class="ev-title">서비스센터 예약 · 딸 귀국</div>
-          <div class="ev-note">분당 백현 서비스센터 / 19:40 규빈 양 인천공항 도착(KE412)</div>
+          <div class="ev-note">분당 백현 서비스센터 / 19:40 딸 인천공항 도착(KE412)</div>
+        </div>
+
+        <div class="ev">
+          <div class="ev-top">
+            <span class="date">12/16~20</span>
+            <span class="time">매일 09:00</span>
+            <span class="dday">D-14</span>
+          </div>
+          <div class="ev-title">1/2 롯데월드 표 사전신청</div>
+          <div class="ev-note">12/16(수)~12/20(일) 매일 09:00 알림 · 1/2 입장권</div>
         </div>
       </div>
     </section>
@@ -647,8 +694,8 @@
           <input type="checkbox" data-id="lotteon">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">롯데ON 자이언츠 유니폼 3종 <span class="tag shop">배송</span></span>
-            <span class="n">직자수 포함 · 12/03(목) 자동 구매확정 · 미수령 시 연장 신청</span>
+            <span class="t">롯데ON 자이언츠 유니폼 3종 수령 확인 <span class="tag shop">배송</span></span>
+            <span class="n">송장 601648517500 · 내일 12/3 자동 구매확정 · 미수령 시 연장(3일·2회)</span>
           </span>
         </label>
 
@@ -656,17 +703,17 @@
           <input type="checkbox" data-id="aliexpress">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">알리익스프레스 7건 전부 발송 <span class="tag shop">배송</span></span>
-            <span class="n">11/29 주문 · 골프화 가방 통관 완료, LP 방진 패드 발송</span>
+            <span class="t">알리익스프레스 5종 소포 수령 <span class="tag shop">배송</span></span>
+            <span class="n">새벽 통관 완료 · 오늘 배송 중 (주문 523519841320)</span>
           </span>
         </label>
 
         <label class="todo-item">
-          <input type="checkbox" data-id="musinsa">
+          <input type="checkbox" data-id="edocu">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">무신사 잠옷 세트 주문 완료 <span class="tag shop">배송</span></span>
-            <span class="n">페블 헨리넥 피치기모 · 19,900원 · 동탄 문 앞 배송</span>
+            <span class="t">전자문서·신용관리 내역 확인 <span class="tag chk">확인</span></span>
+            <span class="n">관세청 해외직구 통관내역 · NICE지키미 12월 이용내역</span>
           </span>
         </label>
 
@@ -674,8 +721,8 @@
           <input type="checkbox" data-id="newzealand">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">뉴질랜드 학교·항공권 대기 건 <span class="tag trip">여행</span></span>
-            <span class="n">보호인계서 수정 여부 · 1/22 오클랜드 항공권</span>
+            <span class="t">딸 방학 보호인계서 수정 메일 <span class="tag trip">여행</span></span>
+            <span class="n">복귀일·짐 보관·영문명 3건 수정 · 1/22 오클랜드 항공권 결정</span>
           </span>
         </label>
       </div>
@@ -709,7 +756,7 @@
 
   <div class="foot">
     <b>헤이즈 비서실</b> · 하루 정리함 · 전용 비서실<br>
-    기준 2026. 12. 01 (화) 08:30 · 뉴욕 11/30 마감
+    기준 2026. 12. 02 (수) 11:21 · 국내 장중 · 뉴욕 12/01 마감
   </div>
 </div>
 
@@ -724,7 +771,7 @@
   if (chip) chip.textContent = (d.getMonth()+1) + "/" + d.getDate() + " " + W[d.getDay()];
 
   /* ── 체크리스트 (localStorage) ──────── */
-  var KEY = "heize-office-checks-v2";
+  var KEY = "heize-office-checks-v3";
   var boxes = Array.prototype.slice.call(document.querySelectorAll("#todoList input[type=checkbox]"));
   var bar = document.getElementById("progBar");
   var num = document.getElementById("progNum");
