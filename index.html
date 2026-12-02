@@ -18,7 +18,6 @@
     --ink-soft:#4B5765;
     --muted:#8A95A3;
     --line:#EEF1F5;
-    --wood:#C7A17A;
     --up:#E4574A;
     --down:#3C7BD6;
     --shadow:0 6px 20px rgba(70,110,140,.08);
@@ -41,10 +40,7 @@
   .app{max-width:430px;margin:0 auto;padding:0 18px 40px}
 
   /* ── top bar ───────────────────────────── */
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 4px 14px;
-  }
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 4px 12px}
   .brand{display:flex;align-items:center;gap:9px}
   .brand-mark{
     width:34px;height:34px;border-radius:12px;
@@ -61,18 +57,34 @@
     padding:6px 10px;border-radius:999px;white-space:nowrap;
   }
 
+  /* ── weather strip ─────────────────────── */
+  .wx{
+    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+    margin:2px 2px 8px;padding:10px 13px;
+    background:rgba(255,255,255,.92);border:1px solid #E6F1F8;border-radius:16px;
+    box-shadow:0 3px 12px rgba(70,110,140,.06);
+  }
+  .wx .wt{font-size:12.3px;font-weight:850;letter-spacing:-.02em;color:#33404D;white-space:nowrap}
+  .wx .wt b{font-weight:900;color:#1E7FA8}
+  .wx .sp{flex:1}
+  .wx .dust{
+    font-size:10.3px;font-weight:850;color:#B4544B;background:#FDEDEB;
+    border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em;
+  }
+  .wx .dust.good{color:#3E8C67;background:#EDF9F2}
+  .wx .note{flex-basis:100%;font-size:10.8px;font-weight:750;color:#5B7C93;display:flex;gap:4px;margin-top:1px}
+  .wx .note b{font-weight:900;color:#2E7FA3}
+  .wx-src{text-align:right;margin:-2px 6px 11px;font-size:9.5px;font-weight:600;color:#B9C2CB}
+  .wx-src a{color:#B9C2CB;text-decoration:none;border-bottom:1px solid #E3E9EE}
+
   /* ── hero ─────────────────────────────── */
-  .hero{position:relative;margin-top:4px}
+  .hero{position:relative;margin-top:2px}
   .hero-art{
-    border-radius:26px;overflow:hidden;
-    background:#FDF6EC;
+    border-radius:26px;overflow:hidden;background:#FDF6EC;
     box-shadow:0 10px 28px rgba(120,100,70,.14), inset 0 0 0 1px rgba(255,255,255,.7);
     position:relative;
   }
-  .hero-art img{
-    display:block;width:100%;height:240px;
-    object-fit:cover;object-position:50% 52%;
-  }
+  .hero-art img{display:block;width:100%;height:224px;object-fit:cover;object-position:50% 52%}
   .hero-art::after{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(180deg,rgba(255,255,255,0) 58%,rgba(255,252,246,.85) 100%);
@@ -84,342 +96,262 @@
     padding:5px 9px;border-radius:999px;
     font-size:10.5px;font-weight:800;color:#1E7FA8;
   }
-  .live-dot i{
-    width:6px;height:6px;border-radius:50%;background:#43C08B;
-    box-shadow:0 0 0 0 rgba(67,192,139,.6);
-    animation:pulse 2.4s infinite;
-  }
+  .live-dot i{width:6px;height:6px;border-radius:50%;background:#43C08B;animation:pulse 2.4s infinite}
   @keyframes pulse{
     0%{box-shadow:0 0 0 0 rgba(67,192,139,.55)}
     70%{box-shadow:0 0 0 7px rgba(67,192,139,0)}
     100%{box-shadow:0 0 0 0 rgba(67,192,139,0)}
   }
-
   .speech{
-    position:relative;z-index:3;
-    margin:-46px 10px 0;
-    background:rgba(255,255,255,.97);
-    border:1px solid #E9F3F9;
-    border-radius:20px;
-    padding:15px 16px 14px 15px;
-    box-shadow:0 12px 26px rgba(70,110,140,.12);
+    position:relative;z-index:3;margin:-44px 10px 0;
+    background:rgba(255,255,255,.97);border:1px solid #E9F3F9;border-radius:20px;
+    padding:15px 16px 14px 15px;box-shadow:0 12px 26px rgba(70,110,140,.12);
   }
   .speech::before{
-    content:"";position:absolute;top:-8px;left:26px;
-    width:16px;height:16px;background:#fff;
+    content:"";position:absolute;top:-8px;left:26px;width:16px;height:16px;background:#fff;
     border-left:1px solid #E9F3F9;border-top:1px solid #E9F3F9;
     transform:rotate(45deg);border-radius:3px 0 0 0;
   }
   .speech-head{display:flex;align-items:center;gap:7px;margin-bottom:5px}
   .avatar{
     width:24px;height:24px;border-radius:50%;
-    background:linear-gradient(160deg,#C9EBFA,#8FD6F2);
-    display:grid;place-items:center;flex:none;
+    background:linear-gradient(160deg,#C9EBFA,#8FD6F2);display:grid;place-items:center;flex:none;
   }
   .speech-name{font-size:11.5px;font-weight:800;color:var(--sky-ink);letter-spacing:.01em}
-  .speech p{
-    margin:0;font-size:13.6px;line-height:1.62;color:#39434F;
-    font-weight:500;word-break:keep-all;
-  }
+  .speech p{margin:0;font-size:13.4px;line-height:1.62;color:#39434F;font-weight:500;word-break:keep-all}
   .speech b{color:#1E7FA8;font-weight:800}
 
   /* ── summary badges ───────────────────── */
-  .badges{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:9px;margin:14px 2px 0;
-  }
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 2px 0}
   .badge{
     background:#fff;border-radius:16px;padding:11px 11px 10px;
-    box-shadow:var(--shadow);border:1px solid rgba(238,241,245,.9);
-    position:relative;overflow:hidden;
+    box-shadow:var(--shadow);border:1px solid rgba(238,241,245,.9);overflow:hidden;
   }
-  .badge .k{font-size:10.5px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:3px}
-  .badge .v{font-size:19px;font-weight:850;letter-spacing:-.03em;margin-top:2px;line-height:1.15}
+  .badge .k{font-size:10.2px;color:var(--muted);font-weight:750}
+  .badge .v{font-size:19px;font-weight:850;letter-spacing:-.03em;margin-top:2px;line-height:1.15;font-variant-numeric:tabular-nums}
   .badge .s{font-size:10px;font-weight:700;margin-top:1px;color:var(--muted)}
   .badge.accent{background:linear-gradient(160deg,#F3FBFF,#E8F6FD);border-color:#DDF0FA}
   .badge.accent .v{color:#1E7FA8}
   .badge.up .v{color:var(--up)}
 
   /* ── tabs ─────────────────────────────── */
-  .tabs{
-    display:flex;gap:4px;margin-top:16px;
-    background:rgba(255,255,255,.72);
-    border:1px solid #EDF3F7;
-    padding:4px;border-radius:14px;
-    box-shadow:0 2px 10px rgba(70,110,140,.05);
+  .tabbar{
+    position:sticky;top:0;z-index:30;
+    margin:14px -18px 0;padding:8px 18px;
+    background:linear-gradient(180deg,rgba(255,252,246,.97) 60%,rgba(255,252,246,.86));
+    backdrop-filter:blur(10px);
   }
+  .tabs{
+    display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+    background:rgba(255,255,255,.82);border:1px solid #EDF3F7;
+    padding:4px;border-radius:15px;box-shadow:0 2px 10px rgba(70,110,140,.06);
+  }
+  .tabs::-webkit-scrollbar{display:none}
   .tab{
-    flex:1;border:0;background:transparent;
-    font:inherit;font-size:12.5px;font-weight:750;color:var(--muted);
-    padding:9px 2px;border-radius:11px;cursor:pointer;
+    flex:0 0 auto;border:0;background:transparent;font:inherit;
+    font-size:12px;font-weight:750;color:#8A95A3;
+    padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap;
     transition:background .18s ease,color .18s ease,box-shadow .18s ease;
     letter-spacing:-.02em;
   }
-  .tab[aria-selected="true"]{
-    background:#fff;color:var(--sky-ink);
-    box-shadow:0 2px 8px rgba(70,110,140,.13);
-  }
-  .tab:active{transform:scale(.98)}
+  .tab[aria-selected="true"]{background:#fff;color:var(--sky-ink);box-shadow:0 2px 8px rgba(70,110,140,.13)}
+  .tab:active{transform:scale(.97)}
+  .tab .em{font-size:12.5px;margin-right:3px}
 
   /* ── cards ────────────────────────────── */
   .card{
     background:var(--card);border-radius:var(--radius);
     padding:17px 16px 15px;margin-top:13px;
     box-shadow:var(--shadow);border:1px solid rgba(238,241,245,.9);
-    animation:rise .35s ease both;
+    animation:rise .32s ease both;
   }
   @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-  .card-title{font-size:14px;font-weight:850;letter-spacing:-.03em;display:flex;align-items:center;gap:6px}
-  .card-title .ti{
-    width:27px;height:27px;border-radius:9px;flex:none;
-    display:grid;place-items:center;background:#EFF8FD;
-  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .card-title{font-size:14px;font-weight:850;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+  .card-title .ti{width:27px;height:27px;border-radius:9px;flex:none;display:grid;place-items:center;background:#EFF8FD}
   .card-title .ti svg{width:15px;height:15px;stroke:#3FA9D8;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .card.warm .ti{background:#FFF4EC}
   .card.warm .ti svg{stroke:#E09452}
   .card.mint .ti{background:#EDF9F3}
   .card.mint .ti svg{stroke:#46AE80}
+  .card.violet .ti{background:#F3F0FC}
+  .card.violet .ti svg{stroke:#7F6BC0}
+  .card.rose .ti{background:#FBF0F8}
+  .card.rose .ti svg{stroke:#B2699B}
+  .card.slate .ti{background:#EEF2FB}
+  .card.slate .ti svg{stroke:#5A6FB0}
   .chip{
     font-size:10.5px;font-weight:800;color:var(--sky-ink);
     background:#EFF9FE;border-radius:999px;padding:4px 9px;white-space:nowrap;
   }
   .chip.gray{color:#7C8794;background:#F4F6F8}
   .link-btn{
-    border:0;background:transparent;font:inherit;
-    font-size:11px;font-weight:800;color:var(--muted);
-    padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;
+    border:0;background:transparent;font:inherit;font-size:11px;font-weight:800;
+    color:var(--muted);padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;
   }
+  .hidden{display:none !important}
 
-  /* market */
-  .mkt-top{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:8px;
-    padding:2px 0 12px;
+  /* ── 전체 요약(digest) ─────────────────── */
+  .digest{display:grid;gap:9px;margin-top:13px}
+  .dg{
+    display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    background:#fff;border:1px solid rgba(238,241,245,.95);border-radius:17px;
+    padding:12px 13px;box-shadow:var(--shadow);font:inherit;color:inherit;cursor:pointer;
+    transition:transform .12s ease,box-shadow .15s ease;
   }
+  .dg:active{transform:scale(.985)}
+  .dg-emo{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:18px;background:#EFF8FD}
+  .dg-emo.warm{background:#FFF4EC}
+  .dg-emo.mint{background:#EDF9F3}
+  .dg-emo.violet{background:#F3F0FC}
+  .dg-emo.rose{background:#FBF0F8}
+  .dg-emo.slate{background:#EEF2FB}
+  .dg-body{flex:1;min-width:0}
+  .dg-t{font-size:12.8px;font-weight:850;letter-spacing:-.02em;display:flex;align-items:center;gap:5px}
+  .dg-t .new{font-size:9px;font-weight:850;color:#fff;background:#5AB98C;border-radius:5px;padding:1px 5px}
+  .dg-s{font-size:11.4px;font-weight:650;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dg-go{flex:none;font-size:15px;color:#C3D2DC;font-weight:800}
+
+  /* ── market ───────────────────────────── */
+  .mkt-top{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:2px 0 12px}
   .mkt-main .label{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-  .mkt-main .num{
-    font-size:31px;font-weight:900;letter-spacing:-.045em;line-height:1.05;
-    font-variant-numeric:tabular-nums;margin-top:1px;
-  }
-  .pct{
-    display:inline-flex;align-items:center;gap:3px;
-    font-size:12px;font-weight:850;padding:4px 8px;border-radius:9px;
-    font-variant-numeric:tabular-nums;
-  }
+  .mkt-main .num{font-size:31px;font-weight:900;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums;margin-top:1px}
+  .pct{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:850;padding:4px 8px;border-radius:9px;font-variant-numeric:tabular-nums}
   .pct.up{color:var(--up);background:#FDEDEB}
   .pct.down{color:var(--down);background:#EAF1FC}
   .mkt-main .pct{margin-top:7px}
-
   .mkt-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-  .mini{
-    background:#FAFBFC;border:1px solid #F0F3F6;border-radius:13px;
-    padding:9px 11px;
-  }
-  .mini .k{font-size:10.5px;font-weight:750;color:var(--muted);display:flex;justify-content:space-between}
+  .mini{background:#FAFBFC;border:1px solid #F0F3F6;border-radius:13px;padding:9px 11px}
+  .mini .k{font-size:10.5px;font-weight:750;color:var(--muted);display:flex;justify-content:space-between;gap:4px}
   .mini .row{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-top:2px}
   .mini .v{font-size:14.5px;font-weight:850;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .mini .d{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
-
-  .stocks{
-    border-top:1px dashed #E9EDF1;padding-top:5px;
-  }
-  .stock{
-    display:flex;align-items:center;gap:10px;padding:9px 2px;
-  }
+  .d.up{color:var(--up)}
+  .d.down{color:var(--down)}
+  .stocks{border-top:1px dashed #E9EDF1;padding-top:5px}
+  .stock{display:flex;align-items:center;gap:10px;padding:9px 2px}
   .stock + .stock{border-top:1px solid #F4F6F8}
   .stock .nm{font-size:12.5px;font-weight:800;flex:1;letter-spacing:-.02em}
   .stock .nm small{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:0}
   .stock .px{font-size:13px;font-weight:850;font-variant-numeric:tabular-nums;text-align:right}
-  .stock .chg{
-    font-size:10.5px;font-weight:850;padding:2px 6px;border-radius:7px;
-    font-variant-numeric:tabular-nums;min-width:56px;text-align:center;flex:none;
-  }
+  .chg{font-size:10.5px;font-weight:850;padding:2px 6px;border-radius:7px;font-variant-numeric:tabular-nums;min-width:56px;text-align:center;flex:none}
   .chg.up{color:var(--up);background:#FDEDEB}
   .chg.down{color:var(--down);background:#EAF1FC}
-
-  .summary{
-    margin-top:10px;background:linear-gradient(160deg,#F7FCFF,#F1F9FD);
-    border:1px solid #E4F2FA;border-radius:14px;padding:11px 12px;
-  }
+  .summary{margin-top:11px;background:linear-gradient(160deg,#F7FCFF,#F1F9FD);border:1px solid #E4F2FA;border-radius:14px;padding:11px 12px}
   .summary .h{font-size:10.5px;font-weight:850;color:var(--sky-ink);margin-bottom:6px;letter-spacing:.02em}
   .summary ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
-  .summary li{
-    font-size:11.6px;font-weight:600;color:#43505E;display:flex;gap:6px;align-items:flex-start;
-    line-height:1.45;word-break:keep-all;
-  }
-  .summary li::before{
-    content:"";width:5px;height:5px;border-radius:50%;background:var(--sky);
-    margin-top:6px;flex:none;
-  }
+  .summary li{font-size:11.6px;font-weight:600;color:#43505E;display:flex;gap:6px;align-items:flex-start;line-height:1.45;word-break:keep-all}
+  .summary li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--sky);margin-top:6px;flex:none}
   .summary b{font-weight:850;color:#204F66}
 
-  /* schedule */
+  /* ── generic rows / bullets ───────────── */
+  .sub-label{font-size:10.5px;font-weight:850;color:var(--muted);letter-spacing:.02em;margin:14px 0 7px}
+  .sub-label:first-of-type{margin-top:2px}
+  .rows{display:grid;gap:6px}
+  .row-i{display:flex;gap:9px;align-items:flex-start;padding:9px 0}
+  .row-i + .row-i{border-top:1px solid #F5F7F9}
+  .row-i .ri{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:15px;background:#F6FAFD}
+  .row-i .rb{flex:1;min-width:0}
+  .row-i .rt{font-size:12.6px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .row-i .rn{font-size:11.1px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:2px;word-break:keep-all}
+  .st{
+    font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;white-space:nowrap;
+    background:#F2F5F8;color:#7C8794;
+  }
+  .st.go{background:#E9F7F0;color:#3E8C67}
+  .st.wait{background:#FFF4E8;color:#C1823C}
+  .st.soon{background:#EFF9FE;color:#2E7FA3}
+  .src{font-size:9.8px;color:#AEB7C1;line-height:1.55;margin-top:10px;font-weight:600;word-break:keep-all}
+  .src b{color:#96A3AF;font-weight:800}
+
+  /* ── timeline ─────────────────────────── */
   .timeline{position:relative;margin:0 0 0 2px;padding-left:22px}
-  .timeline::before{
-    content:"";position:absolute;left:5px;top:6px;bottom:10px;
-    width:2px;background:linear-gradient(180deg,#D8EEF9,#EDF6FB);
-    border-radius:2px;
-  }
-  .ev{position:relative;padding:0 0 16px}
+  .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:10px;width:2px;background:linear-gradient(180deg,#D8EEF9,#EDF6FB);border-radius:2px}
+  .ev{position:relative;padding:0 0 15px}
   .ev:last-child{padding-bottom:2px}
-  .ev::before{
-    content:"";position:absolute;left:-22px;top:5px;
-    width:12px;height:12px;border-radius:50%;
-    background:#fff;border:3px solid var(--sky);
-    box-shadow:0 0 0 3px #F4FBFE;
-  }
+  .ev::before{content:"";position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--sky);box-shadow:0 0 0 3px #F4FBFE}
   .ev.soon::before{border-color:#59C08F;box-shadow:0 0 0 3px #EDF9F3}
   .ev.warm::before{border-color:#F0A868}
   .ev.free::before{border-color:#C6CFD8;box-shadow:0 0 0 3px #F7F9FB}
   .ev-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-  .date{
-    font-size:11px;font-weight:850;color:#fff;
-    background:var(--sky-deep);border-radius:7px;padding:2px 7px;
-    font-variant-numeric:tabular-nums;letter-spacing:0;
-  }
+  .date{font-size:11px;font-weight:850;color:#fff;background:var(--sky-deep);border-radius:7px;padding:2px 7px;font-variant-numeric:tabular-nums}
   .ev.soon .date{background:#3FAF80}
   .ev.warm .date{background:#E39450}
   .ev.free .date{background:#93A1AF}
   .time{font-size:11px;font-weight:800;color:var(--muted)}
   .ev-title{font-size:13px;font-weight:800;margin-top:5px;letter-spacing:-.02em;word-break:keep-all}
   .ev-note{font-size:11.2px;color:var(--muted);font-weight:600;margin-top:2px;word-break:keep-all}
-  .dday{
-    font-size:10px;font-weight:850;color:var(--sky-ink);
-    background:#EFF9FE;border-radius:6px;padding:2px 6px;margin-left:auto;
-  }
+  .dday{font-size:10px;font-weight:850;color:var(--sky-ink);background:#EFF9FE;border-radius:6px;padding:2px 6px;margin-left:auto}
 
-  /* todo */
+  /* ── region blocks (재건축) ────────────── */
+  .zone{border:1px solid #F0F3F6;border-radius:14px;padding:11px 12px 10px;margin-top:8px;background:linear-gradient(180deg,#FCFDFE,#FBFCFD)}
+  .zone-h{display:flex;align-items:center;gap:6px}
+  .zone-h .zn{font-size:12.8px;font-weight:850;letter-spacing:-.02em}
+  .zone-h .zc{font-size:9.5px;font-weight:850;color:#8A95A3;background:#F2F5F8;border-radius:6px;padding:2px 6px}
+  .zone-h .zm{margin-left:auto;font-size:9.5px;font-weight:800;color:#3E8C67;background:#E9F7F0;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .zone-h .zm.wait{color:#C1823C;background:#FFF4E8}
+  .zone-h .zm.soon{color:#2E7FA3;background:#EFF9FE}
+  .zone ul{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+  .zone li{font-size:11.4px;font-weight:600;color:#4B5765;line-height:1.45;display:flex;gap:6px;word-break:keep-all}
+  .zone li::before{content:"";width:4px;height:4px;border-radius:50%;background:#BBD9E8;margin-top:6px;flex:none}
+  .zone li b{font-weight:850;color:#204F66}
+
+  /* ── callout ──────────────────────────── */
+  .callout{
+    margin-top:12px;border-radius:14px;padding:11px 12px;
+    background:linear-gradient(160deg,#FFF7EF,#FFF1E4);border:1px solid #FBE3CB;
+  }
+  .callout .ch{font-size:10.5px;font-weight:850;color:#C07B38;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+  .callout p{margin:0;font-size:11.7px;font-weight:650;color:#6B5641;line-height:1.5;word-break:keep-all}
+  .callout b{color:#A85E22;font-weight:850}
+  .callout.blue{background:linear-gradient(160deg,#F5FBFF,#EDF7FD);border-color:#DCEEF9}
+  .callout.blue .ch{color:#2E7FA3}
+  .callout.blue p{color:#41586A}
+  .callout.blue b{color:#1E6C8C}
+
+  /* ── todo ─────────────────────────────── */
   .prog-wrap{display:flex;align-items:center;gap:9px;margin-bottom:11px}
   .prog{flex:1;height:7px;border-radius:999px;background:#EFF3F6;overflow:hidden}
-  .prog > i{
-    display:block;height:100%;width:0%;border-radius:999px;
-    background:linear-gradient(90deg,#8FD6F2,#43B7E6);
-    transition:width .35s cubic-bezier(.3,.8,.4,1);
-  }
+  .prog > i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#8FD6F2,#43B7E6);transition:width .35s cubic-bezier(.3,.8,.4,1)}
   .prog-num{font-size:11px;font-weight:850;color:var(--sky-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-
   .todo{display:grid;gap:2px}
-  .todo-item{
-    display:flex;gap:10px;align-items:flex-start;
-    padding:10px 2px;cursor:pointer;border-radius:12px;
-    transition:background .15s ease;
-  }
+  .todo-item{display:flex;gap:10px;align-items:flex-start;padding:10px 2px;cursor:pointer;border-radius:12px;transition:background .15s ease}
   .todo-item + .todo-item{border-top:1px solid #F5F7F9}
   .todo-item:active{background:#FAFCFD}
   .todo-item input{position:absolute;opacity:0;pointer-events:none}
-  .box{
-    width:21px;height:21px;border-radius:7px;flex:none;margin-top:1px;
-    border:1.8px solid #D5DDE4;background:#fff;
-    display:grid;place-items:center;
-    transition:background .18s ease,border-color .18s ease,transform .12s ease;
-  }
+  .box{width:21px;height:21px;border-radius:7px;flex:none;margin-top:1px;border:1.8px solid #D5DDE4;background:#fff;display:grid;place-items:center;transition:background .18s ease,border-color .18s ease}
   .box svg{opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .18s ease}
-  .todo-item input:checked + .box{
-    background:linear-gradient(160deg,#7ED0EF,#3FB1E0);border-color:transparent;
-  }
+  .todo-item input:checked + .box{background:linear-gradient(160deg,#7ED0EF,#3FB1E0);border-color:transparent}
   .todo-item input:checked + .box svg{opacity:1;transform:scale(1)}
   .todo-item input:checked + .box + .tc .t{color:#A7B0BB;text-decoration:line-through;text-decoration-thickness:1.5px}
   .todo-item input:checked + .box + .tc .n{color:#C2C9D1}
-  .todo-item input:checked + .box + .tc .t .tag{text-decoration:none;opacity:.75}
   .tc{flex:1;min-width:0;display:block}
-  .t{display:block;font-size:12.7px;font-weight:800;letter-spacing:-.02em;word-break:keep-all;color:#333D49;transition:color .18s ease}
+  .t{display:block;font-size:12.6px;font-weight:800;letter-spacing:-.02em;word-break:keep-all;color:#333D49;transition:color .18s ease}
   .n{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.45;word-break:keep-all}
-  .tag{
-    font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;
-    background:#F4F7F9;color:#8A95A3;margin-left:5px;white-space:nowrap;vertical-align:1px;
-  }
+  .tag{font-size:9.5px;font-weight:850;padding:2px 6px;border-radius:6px;background:#F4F7F9;color:#8A95A3;margin-left:5px;white-space:nowrap;vertical-align:1px}
   .tag.fam{background:#FFF2EC;color:#C97A50}
   .tag.sch{background:#EAF6FF;color:#3B8FBF}
   .tag.trip{background:#EFF8F1;color:#4C9A6A}
   .tag.shop{background:#FBF0F8;color:#B2699B}
   .tag.chk{background:#EEF2FB;color:#5A6FB0}
-  .tag.mus{background:#F3F0FC;color:#7F6BC0}
   .hint{font-size:10.5px;color:#AEB7C1;font-weight:600;text-align:center;margin-top:9px}
 
-  /* focus timer */
-  .focus{background:linear-gradient(165deg,#FFFFFF 0%,#F7FCFF 100%)}
-  .focus-body{display:flex;align-items:center;gap:14px}
-  .ring{
-    width:98px;height:98px;border-radius:50%;flex:none;position:relative;
-    background:conic-gradient(var(--sky) 0deg, #E9F1F6 0deg);
-    display:grid;place-items:center;
-    transition:background .3s linear;
-  }
-  .ring::before{
-    content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;
-    box-shadow:inset 0 1px 4px rgba(70,110,140,.07);
-  }
-  .ring-txt{position:relative;text-align:center;width:100%}
-  .ring-txt .tm{
-    font-size:20.5px;font-weight:900;letter-spacing:-.04em;
-    font-variant-numeric:tabular-nums;color:#274354;line-height:1.1;
-  }
-  .ring-txt .st{font-size:9.5px;font-weight:850;color:var(--muted);letter-spacing:.04em;margin-top:1px}
-  .focus-side{flex:1;min-width:0}
-  .focus-side .ft{font-size:12px;font-weight:800;color:#3C4A58;margin-bottom:2px}
-  .focus-side .fs{font-size:10.8px;color:var(--muted);font-weight:600;line-height:1.5;word-break:keep-all}
-  .btns{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-  .btn{
-    border:0;font:inherit;font-size:11.5px;font-weight:850;cursor:pointer;
-    padding:8px 15px;border-radius:11px;transition:transform .12s ease,filter .15s ease;
-  }
-  .btn:active{transform:scale(.96)}
-  .btn.primary{
-    background:linear-gradient(160deg,#7ED0EF,#3FB1E0);color:#fff;
-    box-shadow:0 5px 12px rgba(63,177,224,.32);
-  }
-  .btn.ghost{background:#F1F5F8;color:#67757F}
-
-  /* footer */
-  .foot{
-    text-align:center;margin-top:20px;font-size:10.5px;color:#B3BCC6;
-    font-weight:600;line-height:1.7;
-  }
+  /* ── footer ───────────────────────────── */
+  .foot{text-align:center;margin-top:20px;font-size:10.5px;color:#B3BCC6;font-weight:600;line-height:1.7}
   .foot b{color:#8E9BA8;font-weight:800}
-
-  /* weather strip */
-  .wx{
-    display:flex;align-items:center;gap:9px;flex-wrap:wrap;
-    margin:2px 2px 10px;padding:10px 13px;
-    background:rgba(255,255,255,.92);border:1px solid #E6F1F8;border-radius:16px;
-    box-shadow:0 3px 12px rgba(70,110,140,.06);
-  }
-  .wx .wt{font-size:12.3px;font-weight:850;letter-spacing:-.02em;color:#33404D;white-space:nowrap}
-  .wx .wt b{font-weight:900;color:#1E7FA8}
-  .wx .wt small{font-size:10.5px;font-weight:700;color:var(--muted);margin-left:4px}
-  .wx .sp{flex:1}
-  .wx .dust{
-    font-size:10.3px;font-weight:850;color:#B4544B;background:#FDEDEB;
-    border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em;
-  }
-  .wx .dust.good{color:#3E8C67;background:#EDF9F2}
-  .wx .note{
-    flex-basis:100%;font-size:10.8px;font-weight:750;color:#5B7C93;
-    display:flex;align-items:center;gap:4px;margin-top:1px;
-  }
-  .wx .note b{font-weight:900;color:#2E7FA3}
-  .wx-src{
-    text-align:right;margin:-4px 6px 12px;
-    font-size:9.5px;font-weight:600;color:#B9C2CB;
-  }
-  .wx-src a{color:#B9C2CB;text-decoration:none;border-bottom:1px solid #E3E9EE}
-  .sub-label{
-    font-size:10.5px;font-weight:850;color:var(--muted);letter-spacing:.02em;
-    margin:0 0 7px;
-  }
-
-  /* filter */
-  .hidden{display:none !important}
 
   @media (max-width:360px){
     .app{padding:0 14px 32px}
-    .hero-art img{height:186px}
+    .tabbar{margin:14px -14px 0;padding:8px 14px}
+    .hero-art img{height:180px}
     .mkt-main .num{font-size:27px}
     .badge .v{font-size:17px}
-    .ring{width:88px;height:88px}
-    .ring-txt .tm{font-size:18.5px}
+    .badge .k{font-size:9.6px}
+    .tab{font-size:11.3px;padding:8px 9px}
   }
 </style>
+<noscript><style>[data-cat]{display:block !important}[data-view]{display:block !important}</style></noscript>
 </head>
 <body>
 <div class="app">
@@ -468,19 +400,20 @@
         </span>
         <span class="speech-name">헤이즈</span>
       </div>
-      <p>간밤 미국 반도체가 뜨거웠어요. SOX <b>+4.71%</b>, 마이크론 <b>+5.96%</b>, 하이닉스 ADR <b>+5.12%</b>.<br>그 힘으로 장중 코스피 <b>+1.99%</b>, 외국인 <b>1조555억 순매수</b>예요. 밤 9시 이후 <b>비</b> 예보, 우산 챙기세요.</p>
+      <p>관심사 <b>6가지</b>를 탭으로 나눠 담았어요. 위쪽 탭을 눌러 하나씩 보시면 됩니다.<br>
+      오늘은 코스피 <b>+1.99%</b>, 외국인 <b>1조555억</b> 순매수. <b>내일(12/3) 롯데ON 유니폼 자동 구매확정</b>이 걸려 있어요.</p>
     </div>
   </section>
 
   <div class="badges">
     <div class="badge accent">
       <div class="k">다가오는 일정</div>
-      <div class="v">5<span style="font-size:11px;font-weight:800;margin-left:1px">건</span></div>
+      <div class="v">6<span style="font-size:11px;font-weight:800;margin-left:1px">건</span></div>
       <div class="s">가장 가까운 12/06</div>
     </div>
     <div class="badge">
       <div class="k">챙길 일</div>
-      <div class="v" id="badgeTodo">0<span style="font-size:11px;font-weight:800;margin-left:1px">/4</span></div>
+      <div class="v" id="badgeTodo">0<span style="font-size:11px;font-weight:800;margin-left:1px">/5</span></div>
       <div class="s">체크해서 지워가요</div>
     </div>
     <div class="badge up">
@@ -490,18 +423,80 @@
     </div>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="카테고리 필터">
-    <button class="tab" role="tab" aria-selected="true" data-filter="all">전체</button>
-    <button class="tab" role="tab" aria-selected="false" data-filter="sched">일정</button>
-    <button class="tab" role="tab" aria-selected="false" data-filter="market">증시</button>
-    <button class="tab" role="tab" aria-selected="false" data-filter="todo">할 일</button>
-  </nav>
+  <div class="tabbar">
+    <nav class="tabs" role="tablist" aria-label="관심사 탭">
+      <button class="tab" role="tab" aria-selected="true" data-filter="all"><span class="em">🏠</span>전체</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="market"><span class="em">📈</span>증시</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="lp"><span class="em">💿</span>LP</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="giants"><span class="em">⚾</span>자이언츠</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="family"><span class="em">👨‍👩‍👧</span>가족</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="rebuild"><span class="em">🏗️</span>재건축</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="life"><span class="em">📦</span>생활</button>
+    </nav>
+  </div>
 
   <main>
-    <!-- 증시 -->
-    <section class="card" data-cat="market" id="sec-market">
+    <!-- ══ 전체 요약 ═══════════════════════ -->
+    <div class="digest" data-view="all">
+      <button class="dg" type="button" data-goto="market">
+        <span class="dg-emo">📈</span>
+        <span class="dg-body">
+          <span class="dg-t">증시 · 반도체</span>
+          <span class="dg-s">코스피 5,389.70 (+1.99%) · 외국인 +1조555억 · 삼성전자 +2.54% · SK하이닉스 +3.41%</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+
+      <button class="dg" type="button" data-goto="lp">
+        <span class="dg-emo violet">💿</span>
+        <span class="dg-body">
+          <span class="dg-t">잔나비 · 신규 LP</span>
+          <span class="dg-s">연정 1·2집 재발매 LP 12/21 발매 예정 · 잔나비 3집 LP 15만 원 이내 탐색 중</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+
+      <button class="dg" type="button" data-goto="giants">
+        <span class="dg-emo warm">⚾</span>
+        <span class="dg-body">
+          <span class="dg-t">롯데자이언츠 <span class="new">내일 마감</span></span>
+          <span class="dg-s">FA는 관망, 아시아쿼터(이이무라 vs 아이토) 먼저 결정 · 유니폼 3종 12/3 자동 구매확정</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+
+      <button class="dg" type="button" data-goto="family">
+        <span class="dg-emo mint">👨‍👩‍👧</span>
+        <span class="dg-body">
+          <span class="dg-t">가족 · 뉴질랜드</span>
+          <span class="dg-s">12/6 어머니 아스피린 중단 · 12/12 19:40 딸 귀국(KE412) · 보호인계서 3건 수정</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+
+      <button class="dg" type="button" data-goto="rebuild">
+        <span class="dg-emo slate">🏗️</span>
+        <span class="dg-body">
+          <span class="dg-t">재건축 5개 지역</span>
+          <span class="dg-s">성수2지구 DL이앤씨 확정 · 은마 비례율 82.19% · 여의도 진주 유찰 · 잠실장미 내년으로</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+
+      <button class="dg" type="button" data-goto="life">
+        <span class="dg-emo rose">📦</span>
+        <span class="dg-body">
+          <span class="dg-t">배송 · 생활일정</span>
+          <span class="dg-s">알리 5종 오늘 배송 중 · 12/12 09:30 서비스센터 · 12/16~20 롯데월드 알림</span>
+        </span>
+        <span class="dg-go">›</span>
+      </button>
+    </div>
+
+    <!-- ══ 1. 증시 ═════════════════════════ -->
+    <section class="card hidden" data-cat="market" id="sec-market">
       <div class="card-head">
-        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l5.2-5.2 3.6 3.2 6.6-7.2"/><path d="M15 7h4.4v4.4"/><path d="M4 20h16"/></svg></span>증시 정리</div>
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5l5.2-5.2 3.6 3.2 6.6-7.2"/><path d="M15 7h4.4v4.4"/><path d="M4 20h16"/></svg></span>증시 · 반도체</div>
         <span class="chip">12/02 장중</span>
       </div>
 
@@ -600,93 +595,245 @@
       <div class="summary">
         <div class="h">오늘 장에서 볼 것</div>
         <ul>
-          <li>외국인 <b>4거래일 연속 순매수</b> — 오늘 +1조 555억</li>
-          <li>개인·기관 <b>차익 매물</b>로 5,400선 위 숨고르기</li>
-          <li>15:50 <b>장후 브리핑</b>에서 최종 수급 확인</li>
+          <li>간밤 <b>SOX +4.71%</b>가 그대로 이어져 반도체가 지수 상승을 끌고 있어요.</li>
+          <li>외국인 <b>+1조555억</b> 순매수, 개인·기관은 차익 실현(합 -1조3,696억).</li>
+          <li>장중 고가 <b>5,461.10</b> 터치 후 5,400선 위에서 숨 고르는 중 — 15:50 장후 브리핑에서 최종 수급 확인.</li>
         </ul>
+      </div>
+      <div class="src"><b>출처</b> Npay 증권 2026.12.02 11:21 장중 시세 · 뉴욕은 12/01 마감 기준</div>
+    </section>
+
+    <!-- ══ 2. LP ═══════════════════════════ -->
+    <section class="card violet hidden" data-cat="lp" id="sec-lp">
+      <div class="card-head">
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.8v2M12 18.2v2M3.8 12h2M18.2 12h2"/></svg></span>잔나비 · 신규 LP</div>
+        <span class="chip">12/02 기준</span>
+      </div>
+
+      <div class="rows">
+        <div class="row-i">
+          <div class="ri">⏳</div>
+          <div class="rb">
+            <div class="rt">예약 구매 대기 <span class="st wait">12/21 발매 예정</span></div>
+            <div class="rn">연정 1·2집 재발매 LP 두 장 — '여자 잔나비' 설명으로 결정. 검정치마 2집 〈Don't You Worry Baby〉(55,000원)도 함께 주문했어요. 발매일이 다가오면 도착 알림을 챙길게요.</div>
+          </div>
+        </div>
+
+        <div class="row-i">
+          <div class="ri">🔎</div>
+          <div class="rb">
+            <div class="rt">탐색 중 <span class="st soon">15만 원 이내</span></div>
+            <div class="rn">당근마켓에서 잔나비 3집 〈환상의 나라〉 LP 매물을 보고 있어요. 상태(재생 흠·자켓 모서리)와 판매자 지역을 함께 확인하는 중입니다.</div>
+          </div>
+        </div>
+
+        <div class="row-i">
+          <div class="ri">🚚</div>
+          <div class="rb">
+            <div class="rt">배송 중 <span class="st go">오늘 도착 예정</span></div>
+            <div class="rn">알리익스프레스에서 시킨 LP 정전기 제거기 · 방진 패드 · 조명 음반 거치대. 배송 현황은 '생활' 탭 체크리스트와 같이 봐 주세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout blue">
+        <div class="ch">최근 LP 소식</div>
+        <p>제가 찾아본 뉴스에서는 <b>잔나비 신규 LP 발매 소식이 아직 없었어요</b>. 대신 11/28 KBS '불후의 명곡' 크라잉넛 특집에 출연했고, 올해 아시아 투어는 KSPO돔 파이널로 마무리했습니다. 다음 큰 일정은 <b>12/21 연정 LP 발매</b>입니다.</p>
+      </div>
+      <div class="src"><b>출처</b> 알라딘 주문 기록(11/17) · 스타뉴스 2026.11.28 · 연합뉴스 2026.10.24</div>
+    </section>
+
+    <!-- ══ 3. 자이언츠 ═════════════════════ -->
+    <section class="card warm hidden" data-cat="giants" id="sec-giants">
+      <div class="card-head">
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M4.2 9.4c4.6 1.6 9.8 1.6 15.6-.6M4.6 15.2c4.4-1.6 9.8-1.4 14.8.6"/><path d="M12 3.8v16.4"/></svg></span>롯데자이언츠</div>
+        <span class="chip">스토브리그</span>
+      </div>
+
+      <div class="rows">
+        <div class="row-i">
+          <div class="ri">📰</div>
+          <div class="rb">
+            <div class="rt">"박치국 영입설" — 구단은 협상 테이블 없음 <span class="st">12/02</span></div>
+            <div class="rn">팬 커뮤니티에 돈 소문이었지만, 롯데는 12/1 현재 <b>어떤 FA와도 유의미한 협상을 하지 않은 '정보 수집' 단계</b>입니다. 좋은 선수면 영입하되 몸값 경쟁까지는 안 한다는 기조.</div>
+          </div>
+        </div>
+
+        <div class="row-i">
+          <div class="ri">🧭</div>
+          <div class="rb">
+            <div class="rt">왜 조용한가 — 보상선수가 아깝다 <span class="st soon">구단 방향</span></div>
+            <div class="rn">이동욱 감독·이택근 단장이 기존 선수단을 믿고, 보호선수 20~30인 사이에 걸리는 유망주가 많아 FA 영입 시 보상 부담이 큽니다. <b>과열이 빠지면 1~2월에 움직일 수 있다</b>는 관측.</div>
+          </div>
+        </div>
+
+        <div class="row-i">
+          <div class="ri">🇯🇵</div>
+          <div class="rb">
+            <div class="rt">아시아쿼터 먼저 — 이이무라 재계약 vs 타케다 아이토</div>
+            <div class="rn">필승조 이이무라 쇼타와 재계약할지, 지바 롯데 출신 중견수 타케다 아이토를 영입할지 막판 저울질. 이 결정이 이후 보강 방향을 가릅니다.</div>
+          </div>
+        </div>
+
+        <div class="row-i">
+          <div class="ri">🏃</div>
+          <div class="rb">
+            <div class="rt">중견수 경쟁 — 황성빈 "이미 경쟁" <span class="st">12/01</span></div>
+            <div class="rn">도루왕(55도루) 황성빈이 수비 보완을 인정하며 경쟁을 받아들이겠다고 했습니다. FA 시장엔 배정대(A)·김호령(C)이 남았지만 보상·몸값 부담으로 롯데는 관망.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="ch">⏰ 내일 마감</div>
+        <p>롯데ON <b>자이언츠 직자수 유니폼 3종</b>(김진욱 · 전민재 · 올드 어웨이, 송장 601648517500)이 <b>12/3 자동 구매확정</b>됩니다. 아직 안 왔으면 구매확정을 미루고 <b>배송 조회 후 연장(3일·2회)</b>하세요.</p>
+      </div>
+      <div class="src"><b>출처</b> 스포츠조선 2026.12.02 「갑자기 롯치국? → 롯데는 박치국과 연락도 안 했다」 · 스포츠조선 2026.11.30 「롯데 외야 FA, 안 지르나 못 지르나」 · 엑스포츠뉴스 2026.12.01(황성빈 인터뷰)</div>
+    </section>
+
+    <!-- ══ 4. 가족 ═════════════════════════ -->
+    <section class="card mint hidden" data-cat="family" id="sec-family">
+      <div class="card-head">
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19c.5-3.2 2.7-5 5.6-5s5.1 1.8 5.6 5"/><circle cx="17" cy="9.4" r="2.2"/><path d="M15.4 13.6c2.6-.4 4.6 1.2 5.2 3.9"/></svg></span>가족 · 뉴질랜드</div>
+        <span class="chip gray">12월 ~ 1월</span>
+      </div>
+
+      <div class="timeline">
+        <div class="ev soon">
+          <div class="ev-top">
+            <span class="date">12/06 일</span><span class="time">08:30</span><span class="dday">D-4</span>
+          </div>
+          <div class="ev-title">어머니 아스피린 복용 중단</div>
+          <div class="ev-note">12/9 18:00 치과 예약 3일 전 · 이날부터 중단 안내</div>
+        </div>
+
+        <div class="ev warm">
+          <div class="ev-top">
+            <span class="date">12/09 수</span><span class="time">18:00</span><span class="dday">D-7</span>
+          </div>
+          <div class="ev-title">어머니 치과 예약</div>
+          <div class="ev-note">시술 전 아스피린 중단이 핵심 · 장소는 아직 비어 있어요</div>
+        </div>
+
+        <div class="ev">
+          <div class="ev-top">
+            <span class="date">12/12 토</span><span class="time">19:40</span><span class="dday">D-10</span>
+          </div>
+          <div class="ev-title">딸 귀국 도착</div>
+          <div class="ev-note">KE412 · 인천공항 도착 · 같은 날 09:30 분당 서비스센터와 겹침</div>
+        </div>
+
+        <div class="ev">
+          <div class="ev-top">
+            <span class="date">01/22 금</span><span class="time">복귀편</span><span class="dday">D-51</span>
+          </div>
+          <div class="ev-title">딸 복귀편 KE411 · 오클랜드 배웅</div>
+          <div class="ev-note">배웅 항공권 아직 선택 대기 — 마일리지/직항 비교 중</div>
+        </div>
+      </div>
+
+      <div class="callout blue">
+        <div class="ch">📄 보호인계서 수정 확인</div>
+        <p>Carmel College 여름방학 보호인계서에 <b>① 1/31 복귀일 오기 ② 짐 보관료 NZ$100/주 ③ 영문명 오타</b> 3건을 고쳐 달라고 요청해야 합니다. 그리고 <b>12/3 교회 현장학습(Camp 1조)</b> 준비물도 같이 챙겨 주세요.</p>
+      </div>
+      <div class="src"><b>참고</b> 학교 서류·항공편은 이전 확인 내용 기준 · 12/12 도착 시각은 KE412 스케줄</div>
+    </section>
+
+    <!-- ══ 5. 재건축 ═══════════════════════ -->
+    <section class="card slate hidden" data-cat="rebuild" id="sec-rebuild">
+      <div class="card-head">
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4V9.6L12 3.6l8.4 6v10.8"/><path d="M9 20.4v-5.2h6v5.2"/></svg></span>재건축 동향</div>
+        <span class="chip">11~12월 보도</span>
+      </div>
+
+      <div class="zone">
+        <div class="zone-h"><span class="zn">잠실</span><span class="zc">송파</span><span class="zm soon">단계별 혼재</span></div>
+        <ul>
+          <li><b>잠실주공5단지</b> 7/1 사업시행인가(6,411세대·최고 65층). 재초환 예정액 검증 중 — 11/12 3차 보완 요청.</li>
+          <li><b>잠실장미(1·2·3차)</b> 시공사 선정이 이사회에서 두 번 막혀 지연, 목표가 내년 상반기로. 3,522 → 5,105세대·최고 49층.</li>
+          <li><b>잠실우성1·2·3차</b> 5월 통합심의 통과, 사업시행인가 준비 단계.</li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <div class="zone-h"><span class="zn">대치</span><span class="zc">강남</span><span class="zm">고시 완료</span></div>
+        <ul>
+          <li><b>은마아파트</b> 11/27 정비계획·지구단위계획(경미) 변경 고시. 5,850세대·최고 49층.</li>
+          <li>추정비례율 <b>82.19%</b>(기존 83.14%), 전용 84㎡ 조합원분양가 추정 <b>35억3,300만원</b>. 31평형 감정평가 33억9,243만원 · 34평형 37억7,444만원.</li>
+          <li>2028년 착공 목표, 관리처분 총회 준비 중.</li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <div class="zone-h"><span class="zn">용산</span><span class="zc">이촌·원효로</span><span class="zm wait">심의 진행</span></div>
+        <ul>
+          <li><b>한강맨션</b> 정비계획 변경안(62층·1,668세대) 10/30 통합심의 신청, 환경영향평가 재협의 공람 11/6~12/3.</li>
+          <li><b>산호아파트</b> 35층→47층·647→666세대 변경안 공람 11/23 종료, 조합은 12월 이주 개시 목표.</li>
+          <li>동부이촌동 <b>왕궁맨션(삼성물산)·반도·삼익(롯데건설)</b>도 통합심의 신청 — 35층 제한 폐지로 초고층 설계 경쟁.</li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <div class="zone-h"><span class="zn">성수</span><span class="zc">성동</span><span class="zm">4개 지구 완료</span></div>
+        <ul>
+          <li><b>성수전략정비구역 2지구</b>, 11/21 총회에서 <b>DL이앤씨</b> 시공사 선정. 공사비 2조137억원, 지하 6층~지상 62층·2,350가구.</li>
+          <li>1지구 GS건설 · 3지구 삼성물산 · 4지구 롯데건설 — <b>4개 지구 모두 시공사 확정</b>.</li>
+        </ul>
+      </div>
+
+      <div class="zone">
+        <div class="zone-h"><span class="zn">여의도</span><span class="zc">영등포</span><span class="zm wait">후발 단지 진행</span></div>
+        <ul>
+          <li>17개 사업장 중 10곳이 시공사 확정 또는 선정 절차 진행. 삼성물산(대교·목화·시범), 현대건설(한양·광장38-1), 대우건설(공작·화랑).</li>
+          <li><b>진주아파트</b> 11/30 입찰에 DL이앤씨 단독 응찰로 유찰 → 2차 공고 예정. 3.3㎡당 1,260만원, 602세대·최고 57층.</li>
+          <li><b>삼익(12/5)·은하(12/6)</b> 시공사 선정 총회 — GS건설 우선협상대상자.</li>
+        </ul>
+      </div>
+
+      <div class="callout blue">
+        <div class="ch">읽는 법</div>
+        <p>올해 '압여목성'은 <b>경쟁입찰 없이 수의계약</b>이 대세였습니다. 그래서 조합의 공사비 협상력이 약해졌다는 지적이 나옵니다. 내년 수주전은 <b>목동·송파(잠실장미·오금현대·올림픽 3대장)</b>로 옮겨갑니다.</p>
+      </div>
+      <div class="src">
+        <b>출처</b> 파이낸셜뉴스 2026.11.30 · 뉴스투데이 2026.11.25 · EBN 2026.11.20 · 하우징헤럴드 2026.11.24 ·
+        대한전문건설신문 2026.11.26 · 디벨로퍼뉴스 2026.12.01 · 위클리한국주택경제 2026.12.01 · 데일리하우징 2026.12.01 · 포인트데일리 2026.12.01
       </div>
     </section>
 
-    <!-- 일정 -->
-    <section class="card warm" data-cat="sched" id="sec-sched">
+    <!-- ══ 6. 배송·생활 ════════════════════ -->
+    <section class="card rose hidden" data-cat="life" id="sec-life">
       <div class="card-head">
-        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10h17"/><path d="M8 3.5v4M16 3.5v4"/><circle cx="8.5" cy="14" r="1.1" fill="#3FA9D8" stroke="none"/></svg></span>다가오는 주요 일정</div>
+        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.2l8.4-4 8.4 4v9.6l-8.4 4-8.4-4z"/><path d="M3.6 8.2l8.4 4 8.4-4M12 12.2v9.6"/></svg></span>배송 · 생활일정</div>
         <span class="chip gray">12월</span>
       </div>
 
       <div class="timeline">
         <div class="ev free">
-          <div class="ev-top">
-            <span class="date">12/02 수</span>
-            <span class="time">오늘</span>
-            <span class="dday">D-DAY</span>
-          </div>
+          <div class="ev-top"><span class="date">12/02 수</span><span class="time">오늘</span><span class="dday">D-DAY</span></div>
           <div class="ev-title">캘린더 일정 없음</div>
-          <div class="ev-note">낮엔 포근, 밤 9시 이후 비 · 퇴근길 우산만 챙기세요</div>
+          <div class="ev-note">밤 9시 이후 비 · 우산만 챙기면 되는 하루</div>
         </div>
-
-        <div class="ev soon">
-          <div class="ev-top">
-            <span class="date">12/06 일</span>
-            <span class="time">08:30</span>
-            <span class="dday">D-4</span>
-          </div>
-          <div class="ev-title">아스피린 복용 중단 알림</div>
-          <div class="ev-note">어머님 치과 시술 3일 전 · 12/06부터 중단</div>
-        </div>
-
         <div class="ev">
-          <div class="ev-top">
-            <span class="date">12/08 화</span>
-            <span class="time">종일</span>
-            <span class="dday">D-6</span>
-          </div>
+          <div class="ev-top"><span class="date">12/08 화</span><span class="time">종일</span><span class="dday">D-6</span></div>
           <div class="ev-title">여권 갱신 수령</div>
           <div class="ev-note">12/8 이후 수령 가능 · 장소·시간 미정</div>
         </div>
-
-        <div class="ev warm">
-          <div class="ev-top">
-            <span class="date">12/09 수</span>
-            <span class="time">18:00</span>
-            <span class="dday">D-7</span>
-          </div>
-          <div class="ev-title">어머님 치과 예약</div>
-          <div class="ev-note">12/6부터 아스피린 중단 필요 · 장소는 아직 비어 있어요</div>
-        </div>
-
         <div class="ev">
-          <div class="ev-top">
-            <span class="date">12/12 토</span>
-            <span class="time">09:30</span>
-            <span class="dday">D-10</span>
-          </div>
-          <div class="ev-title">서비스센터 예약 · 딸 귀국</div>
-          <div class="ev-note">분당 백현 서비스센터 / 19:40 딸 인천공항 도착(KE412)</div>
+          <div class="ev-top"><span class="date">12/12 토</span><span class="time">09:30</span><span class="dday">D-10</span></div>
+          <div class="ev-title">분당 백현 서비스센터</div>
+          <div class="ev-note">예약 완료 · 저녁 19:40 딸 인천공항 도착(KE412)</div>
         </div>
-
-        <div class="ev">
-          <div class="ev-top">
-            <span class="date">12/16~20</span>
-            <span class="time">매일 09:00</span>
-            <span class="dday">D-14</span>
-          </div>
+        <div class="ev soon">
+          <div class="ev-top"><span class="date">12/16~20</span><span class="time">매일 09:00</span><span class="dday">D-14</span></div>
           <div class="ev-title">1/2 롯데월드 표 사전신청</div>
           <div class="ev-note">12/16(수)~12/20(일) 매일 09:00 알림 · 1/2 입장권</div>
         </div>
       </div>
-    </section>
 
-    <!-- 할 일 -->
-    <section class="card mint" data-cat="todo" id="sec-todo">
-      <div class="card-head">
-        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.2 12.4l2.6 2.6 5-5.2"/></svg></span>챙기고 있는 일</div>
-        <button class="link-btn" id="resetChecks" type="button">초기화</button>
-      </div>
-
+      <div class="sub-label">배송 · 확인할 일</div>
       <div class="prog-wrap">
         <div class="prog"><i id="progBar"></i></div>
-        <div class="prog-num" id="progNum">0 / 4</div>
+        <div class="prog-num" id="progNum">0 / 5</div>
       </div>
 
       <div class="todo" id="todoList">
@@ -694,8 +841,8 @@
           <input type="checkbox" data-id="lotteon">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">롯데ON 자이언츠 유니폼 3종 수령 확인 <span class="tag shop">배송</span></span>
-            <span class="n">송장 601648517500 · 내일 12/3 자동 구매확정 · 미수령 시 연장(3일·2회)</span>
+            <span class="t">롯데ON 자이언츠 유니폼 3종 수령 <span class="tag shop">내일 마감</span></span>
+            <span class="n">송장 601648517500 · 12/3 자동 구매확정 · 미수령 시 연장(3일·2회)</span>
           </span>
         </label>
 
@@ -703,7 +850,7 @@
           <input type="checkbox" data-id="aliexpress">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">알리익스프레스 5종 소포 수령 <span class="tag shop">배송</span></span>
+            <span class="t">알리익스프레스 5종 소포 수령 <span class="tag shop">오늘 배송</span></span>
             <span class="n">새벽 통관 완료 · 오늘 배송 중 (주문 523519841320)</span>
           </span>
         </label>
@@ -712,8 +859,17 @@
           <input type="checkbox" data-id="edocu">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">전자문서·신용관리 내역 확인 <span class="tag chk">확인</span></span>
-            <span class="n">관세청 해외직구 통관내역 · NICE지키미 12월 이용내역</span>
+            <span class="t">네이버 전자문서 확인 <span class="tag chk">확인</span></span>
+            <span class="n">관세청 해외직구 통관목록 — 이번 주 도착분 목록 대조</span>
+          </span>
+        </label>
+
+        <label class="todo-item">
+          <input type="checkbox" data-id="nice">
+          <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="tc">
+            <span class="t">NICE지키미 타 플랫폼 신용관리 내역 <span class="tag chk">확인</span></span>
+            <span class="n">12월 신규 조회·개설 내역에 모르는 것이 없는지 확인</span>
           </span>
         </label>
 
@@ -721,36 +877,12 @@
           <input type="checkbox" data-id="newzealand">
           <span class="box"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="tc">
-            <span class="t">딸 방학 보호인계서 수정 메일 <span class="tag trip">여행</span></span>
-            <span class="n">복귀일·짐 보관·영문명 3건 수정 · 1/22 오클랜드 항공권 결정</span>
+            <span class="t">딸 보호인계서 수정 메일 <span class="tag trip">가족</span></span>
+            <span class="n">복귀일·짐 보관료·영문명 3건 수정 요청 · 1/22 오클랜드 항공권도 결정</span>
           </span>
         </label>
       </div>
       <div class="hint">체크한 상태는 이 기기에 저장돼요</div>
-    </section>
-
-    <!-- 포모도로 -->
-    <section class="card focus">
-      <div class="card-head">
-        <div class="card-title"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.2"/><path d="M12 10.2v3.6l2.3 1.6"/><path d="M9.4 3.6h5.2"/></svg></span>오늘의 집중</div>
-        <span class="chip gray" id="focusChip">25분 집중</span>
-      </div>
-      <div class="focus-body">
-        <div class="ring" id="ring">
-          <div class="ring-txt">
-            <div class="tm" id="timerText">25:00</div>
-            <div class="st" id="timerState">READY</div>
-          </div>
-        </div>
-        <div class="focus-side">
-          <div class="ft" id="focusTitle">한 가지에만 집중해 볼까요?</div>
-          <div class="fs" id="focusDesc">25분 집중하고 5분 쉬는 포모도로예요.<br>시작을 누르면 바로 돌아가요.</div>
-          <div class="btns">
-            <button class="btn primary" id="startBtn" type="button">시작</button>
-            <button class="btn ghost" id="resetBtn" type="button">리셋</button>
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 
@@ -771,11 +903,12 @@
   if (chip) chip.textContent = (d.getMonth()+1) + "/" + d.getDate() + " " + W[d.getDay()];
 
   /* ── 체크리스트 (localStorage) ──────── */
-  var KEY = "heize-office-checks-v3";
+  var KEY = "heize-office-checks-v4";
   var boxes = Array.prototype.slice.call(document.querySelectorAll("#todoList input[type=checkbox]"));
   var bar = document.getElementById("progBar");
   var num = document.getElementById("progNum");
   var badge = document.getElementById("badgeTodo");
+  var total = boxes.length;
 
   function load(){
     try{
@@ -792,7 +925,6 @@
 
   function renderProgress(){
     var done = boxes.filter(function(b){ return b.checked; }).length;
-    var total = boxes.length;
     var pct = total ? Math.round(done / total * 100) : 0;
     if (bar) bar.style.width = pct + "%";
     if (num) num.textContent = done + " / " + total;
@@ -806,121 +938,41 @@
       state[id] = b.checked;
       save(state);
       renderProgress();
-      if (b.checked) {
-        try { if (navigator.vibrate) navigator.vibrate(8); } catch(e){}
-      }
+      if (b.checked) { try { if (navigator.vibrate) navigator.vibrate(8); } catch(e){} }
     });
   });
   renderProgress();
 
-  var resetBtn = document.getElementById("resetChecks");
-  if (resetBtn) resetBtn.addEventListener("click", function(){
-    state = {};
-    boxes.forEach(function(b){ b.checked = false; });
-    save(state);
-    renderProgress();
-  });
-
-  /* ── 탭 필터 ────────────────────────── */
+  /* ── 탭 전환 ────────────────────────── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var views = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
   var sections = Array.prototype.slice.call(document.querySelectorAll("[data-cat]"));
+  var tabbar = document.querySelector(".tabbar");
+
+  function show(filter){
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t.getAttribute("data-filter") === filter)); });
+    views.forEach(function(v){ v.classList.toggle("hidden", filter !== "all"); });
+    sections.forEach(function(s){ s.classList.toggle("hidden", s.getAttribute("data-cat") !== filter); });
+    var active = tabs.filter(function(t){ return t.getAttribute("data-filter") === filter; })[0];
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"}); } catch(e){}
+    }
+    var anchor = (filter === "all")
+      ? document.querySelector("[data-view]")
+      : document.getElementById("sec-" + filter);
+    if (anchor && tabbar) {
+      var y = anchor.getBoundingClientRect().top + window.pageYOffset - tabbar.offsetHeight - 8;
+      try { window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); } catch(e){ window.scrollTo(0, y); }
+    }
+  }
+
   tabs.forEach(function(tab){
-    tab.addEventListener("click", function(){
-      var f = tab.getAttribute("data-filter");
-      tabs.forEach(function(t){ t.setAttribute("aria-selected", String(t === tab)); });
-      sections.forEach(function(sec){
-        var show = (f === "all") || (sec.getAttribute("data-cat") === f);
-        sec.classList.toggle("hidden", !show);
-      });
-      if (f !== "all") {
-        var target = document.getElementById("sec-" + f);
-        if (target) {
-          var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
-          try { window.scrollTo({ top: y, behavior: "smooth" }); } catch(e){ window.scrollTo(0, y); }
-        }
-      }
-    });
+    tab.addEventListener("click", function(){ show(tab.getAttribute("data-filter")); });
   });
 
-  /* ── 포모도로 타이머 ────────────────── */
-  var TOTAL = 25 * 60;
-  var left = TOTAL;
-  var tick = null;
-  var running = false;
-  var ring = document.getElementById("ring");
-  var txt = document.getElementById("timerText");
-  var stEl = document.getElementById("timerState");
-  var startBtn = document.getElementById("startBtn");
-  var resetBtn2 = document.getElementById("resetBtn");
-  var fTitle = document.getElementById("focusTitle");
-  var fDesc = document.getElementById("focusDesc");
-  var focusChip = document.getElementById("focusChip");
-
-  function fmt(s){
-    var m = Math.floor(s / 60), r = s % 60;
-    return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
-  }
-  function paint(){
-    if (txt) txt.textContent = fmt(left);
-    var ratio = 1 - (left / TOTAL);
-    var deg = Math.max(0, Math.min(360, ratio * 360));
-    if (ring) {
-      ring.style.background = "conic-gradient(#43B7E6 0deg, #7ED0EF " + deg + "deg, #E9F1F6 " + deg + "deg)";
-    }
-  }
-  function stopRunning(){
-    if (tick) { clearInterval(tick); tick = null; }
-    running = false;
-    if (startBtn) startBtn.textContent = "시작";
-  }
-  function startRunning(){
-    if (running) return;
-    running = true;
-    if (startBtn) startBtn.textContent = "일시정지";
-    if (stEl) stEl.textContent = "FOCUS";
-    if (focusChip) focusChip.textContent = "집중 중";
-    if (fTitle) fTitle.textContent = "지금은 집중 시간이에요";
-    if (fDesc) fDesc.innerHTML = "끝나면 알려드릴게요.<br>잠깐 멈추려면 일시정지를 누르세요.";
-    tick = setInterval(function(){
-      left -= 1;
-      if (left <= 0) {
-        left = 0;
-        paint();
-        stopRunning();
-        if (stEl) stEl.textContent = "DONE";
-        if (startBtn) startBtn.textContent = "다시 시작";
-        if (focusChip) focusChip.textContent = "완료";
-        if (fTitle) fTitle.textContent = "25분 집중 완료!";
-        if (fDesc) fDesc.innerHTML = "수고했어요. 5분 쉬고 한 번 더 해 볼까요?";
-        try { if (navigator.vibrate) navigator.vibrate([40, 60, 40]); } catch(e){}
-        return;
-      }
-      paint();
-    }, 1000);
-  }
-  if (startBtn) startBtn.addEventListener("click", function(){
-    if (running) {
-      stopRunning();
-      if (stEl) stEl.textContent = "PAUSE";
-      if (focusChip) focusChip.textContent = "일시정지";
-      if (fTitle) fTitle.textContent = "잠깐 쉬는 중";
-      if (fDesc) fDesc.innerHTML = "다시 시작을 누르면 이어서 돌아가요.";
-    } else {
-      if (left <= 0) { left = TOTAL; paint(); }
-      startRunning();
-    }
+  Array.prototype.slice.call(document.querySelectorAll("[data-goto]")).forEach(function(btn){
+    btn.addEventListener("click", function(){ show(btn.getAttribute("data-goto")); });
   });
-  if (resetBtn2) resetBtn2.addEventListener("click", function(){
-    stopRunning();
-    left = TOTAL;
-    paint();
-    if (stEl) stEl.textContent = "READY";
-    if (startBtn) startBtn.textContent = "시작";
-    if (focusChip) focusChip.textContent = "25분 집중";
-    if (fTitle) fTitle.textContent = "한 가지에만 집중해 볼까요?";
-    if (fDesc) fDesc.innerHTML = "25분 집중하고 5분 쉬는 포모도로예요.<br>시작을 누르면 바로 돌아가요.";
-  });
-  paint();
 })();
 </script>
 </body>
